@@ -60,6 +60,10 @@ public class RcpCmsView extends AbstractSwtCmsView implements CmsView {
 			CmsTheme theme = CmsSwtUtils.getCmsTheme(parent);
 			if (theme != null) {
 				try {
+					// FIXME broken since Eclipse 4.41
+					// use org.eclipse.e4.ui.css.core.impl.engine.CSSEngineImpl ?
+					// how to deal with backward compatibility?
+
 					cssEngine = new CSSSWTEngineImpl(getDisplay());
 					for (String path : theme.getSwtCssPaths()) {
 						try (InputStream in = theme.loadPath(path)) {
